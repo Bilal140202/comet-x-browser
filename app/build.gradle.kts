@@ -13,6 +13,22 @@ val keystoreDir = file("keystore")
 val keystoreFile = File(keystoreDir, "cometx-release.jks")
 val ksPropsFile = File(keystoreDir, "keystore.properties")
 
+// The real release key lives outside the repo: private Drive folder, repo
+// secrets, vault entry for the password (see SIGNING.md). CI decodes
+// KEYSTORE_BASE64 into app/keystore/ before the build. Without it a local build
+// generates a throwaway key so assembleRelease still runs, but an APK signed
+// with a throwaway key cannot be installed over a real release — never ship one.
+val envKeystore = System.getenv("KEYSTORE_BASE64")
+if (!envKeystore.isNullOrBlank()) {
+    keystoreDir.mkdirs()
+    keystoreFile.writeBytes(java.util.Base64.getDecoder().decode(envKeystore))
+    ksPropsFile.writeText(
+        "storePassword=" + System.getenv("KEYSTORE_PASSWORD") + "\n" +
+        "keyPassword=" + System.getenv("KEY_PASSWORD") + "\n" +
+        "keyAlias=" + System.getenv("KEY_ALIAS") + "\n"
+    )
+}
+
 if (!keystoreFile.exists()) {
     keystoreDir.mkdirs()
     val charset = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789"

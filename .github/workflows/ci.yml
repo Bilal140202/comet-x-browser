@@ -43,7 +43,20 @@ jobs:
         run: gradle testDebugUnitTest --no-daemon --stacktrace
 
       - name: Assemble release
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Verify the release APK is signed with the Comet-X key
+        run: |
+          APK="$(ls app/build/outputs/apk/release/*.apk | head -1)"
+          BT="$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/* | tail -1)"
+          "$BT/apksigner" verify --print-certs "$APK"
+          "$BT/apksigner" verify --print-certs "$APK" | grep -qi "060ed03792e2fdc678d9123be836eb340aa29ff15079be95bf7d8902f8cc388b" && echo "signed with the BabyMomo key - WRONG" && exit 1 || true
+          "$BT/apksigner" verify --print-certs "$APK" | grep -qi "e121f9a9165d895c56fcbe71f3faef733e4db51035a2272c25d34d43c77566" || { echo "release APK is not signed with the Comet-X release key"; exit 1; }
 
       - name: Upload release APK
         uses: actions/upload-artifact@v4
