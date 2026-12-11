@@ -1,4 +1,5 @@
 import java.security.SecureRandom
+import java.util.Base64
 import java.util.Properties
 
 // Comet-X app module
@@ -21,7 +22,7 @@ val ksPropsFile = File(keystoreDir, "keystore.properties")
 val envKeystore = System.getenv("KEYSTORE_BASE64")
 if (!envKeystore.isNullOrBlank()) {
     keystoreDir.mkdirs()
-    keystoreFile.writeBytes(java.util.Base64.getDecoder().decode(envKeystore))
+    keystoreFile.writeBytes(Base64.getDecoder().decode(envKeystore))
     ksPropsFile.writeText(
         "storePassword=" + System.getenv("KEYSTORE_PASSWORD") + "\n" +
         "keyPassword=" + System.getenv("KEY_PASSWORD") + "\n" +
