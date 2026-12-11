@@ -137,6 +137,9 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+            // Robolectric + Compose need more than the default worker heap; the
+            // suite dies with OutOfMemoryError and a dead looper thread below 3g.
+            all { it.maxHeapSize = "3g" }
         }
     }
     packaging {
