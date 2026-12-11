@@ -92,6 +92,11 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            // CI proves the app installs and opens on an x86_64 emulator.
+            // Real devices stay arm64-v8a (see defaultConfig).
+            ndk {
+                abiFilters += listOf("x86_64")
+            }
         }
     }
 
