@@ -56,7 +56,7 @@ jobs:
           cat certs.txt
           if grep -qi "cn=android debug" certs.txt; then echo "release APK is signed with the debug key"; exit 1; fi
           tr -d ':' < certs.txt | tr 'A-Z' 'a-z' > certs.norm
-          grep -q "e121f9a9165d895c56fcbe71f3faef733e4db51035a2272c25d34d43c77566" certs.norm || { echo "release APK is not signed with the release key"; exit 1; }
+          grep -q "e121f9a9165d895c56fcbe71f3faeff3733e4db51035a2272c25d34d43c77566" certs.norm || { echo "release APK is not signed with the release key"; exit 1; }
 
       - name: Upload release APK
         uses: actions/upload-artifact@v4
