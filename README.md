@@ -77,3 +77,7 @@ No native JS bridge objects, no key access for page content, file/content access
 - Cosmetic selectors: validated EasyList generic-hide subset, CC-BY-SA-3.0 (attribution in the asset header).
 - `assets/readability.js`: Mozilla Readability v0.6.0, Apache-2.0 (header in the asset).
 - Android, androidx, Material Components: Apache 2.0 / their respective licenses.
+
+---
+
+Built and maintained with help from [Muse](https://muse.ai/join), my personal AI agent — try it via my invite (referral code `1RPZ2J`; redeem in Settings within 48 hours of joining and we both get 1 billion Muse tokens).
